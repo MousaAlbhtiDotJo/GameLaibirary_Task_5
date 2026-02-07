@@ -1,0 +1,153 @@
+
+:root {
+    --bg-color: #121212;      
+    --card-bg: #1e1e1e;       
+    --text-main: #ffffff;
+    --text-sec: #b3b3b3;
+    --accent: #00ff00;       
+    --hover-bg: #2c2c2c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    
+    display: grid;
+    grid-template-rows: auto 1fr auto; 
+    min-height: 100vh; 
+}
+
+.main-header {
+    background-color: #0a0a0a;
+    padding: 20px 40px;
+    border-bottom: 1px solid #333;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.accent { color: var(--accent); }
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--text-sec);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-main);
+}
+
+.games-grid {
+    padding: 40px;
+    
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+}
+
+.game-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #333;
+    
+    display: flex;
+    flex-direction: column;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 255, 0, 0.1);
+    border-color: var(--accent);
+}
+
+.card-image {
+    height: 160px;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-content {
+    padding: 20px;
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-content h3 { font-size: 1.1rem; }
+
+.card-content p {
+    color: var(--text-sec);
+    font-size: 0.9rem;
+    flex-grow: 1;
+}
+
+.card-content button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.game-card:hover button {
+    background-color: var(--accent);
+    color: black;
+}
+
+.main-footer {
+    background-color: #0a0a0a;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #333;
+    color: var(--text-sec);
+}
+
+
+@media (max-width: 1024px) {
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        gap: 15px;
+        font-size: 0.9rem;
+    }
+}
